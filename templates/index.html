@@ -4,9 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geopolitical & Job Market Radar Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>Welcome to the Geopolitical & Job Market Radar Dashboard!</h1>
-    <p>This is the foundational setup for our Flask application.</p>
+    <div class="container">
+        <h1>Geopolitical & Job Market Radar Dashboard</h1>
+
+        <div class="event-card">
+            <h2>Recent Geopolitical Event</h2>
+            <h3>{{ event.title }} ({{ event.type }})</h3>
+            <p>Impact on skills and jobs in India:</p>
+            <ul>
+                {% for skill, change in event.impact.skills.items() %}
+                    <li>{{ skill }}: {{ "+" if change > 0 else "" }}{{ (change * 100)|int }}%</li>
+                {% endfor %}
+                {% for job, change in event.impact.jobs.items() %}
+                    <li>{{ job }}: {{ "+" if change > 0 else "" }}{{ (change * 100)|int }}%</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="dashboard-section">
+            <h2>Tech Skill Trends in India</h2>
+            <div class="skill-list">
+                {% for skill, value in skills %}
+                    <div class="skill-item">
+                        <span>{{ skill }}</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: {{ (value * 100)|int }}%;">{{ (value * 100)|int }}%</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h2>Freelance Job Volume Trends in India</h2>
+            <div class="job-list">
+                {% for job, value in jobs %}
+                    <div class="job-item">
+                        <span>{{ job }}</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: {{ (value * 100)|int }}%;">{{ (value * 100)|int }}%</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
 </body>
 </html>
